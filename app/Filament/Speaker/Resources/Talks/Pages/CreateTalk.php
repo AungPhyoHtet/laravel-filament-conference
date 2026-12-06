@@ -23,12 +23,18 @@ class CreateTalk extends CreateRecord
         /** @var User $user */
         $user = Filament::auth()->user();
 
-        dd($user->speaker);
-
         return [
             ...$data,
             'speaker_id' => $user->speaker->getKey(),
             'status' => TalkStatus::Submitted,
         ];
+    }
+
+    /**
+     * Send the speaker back to their talks list once the talk is submitted.
+     */
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
     }
 }
