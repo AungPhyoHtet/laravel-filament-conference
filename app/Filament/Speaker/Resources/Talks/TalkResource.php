@@ -11,6 +11,7 @@ use App\Filament\Speaker\Resources\Talks\Tables\TalksTable;
 use App\Models\Talk;
 use App\Models\User;
 use BackedEnum;
+use Filament\Facades\Filament;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -45,7 +46,7 @@ class TalkResource extends Resource
     public static function getEloquentQuery(): Builder
     {
         /** @var User $user */
-        $user = auth()->user();
+        $user = Filament::auth()->user();
 
         return parent::getEloquentQuery()->whereBelongsTo($user->speaker);
     }
