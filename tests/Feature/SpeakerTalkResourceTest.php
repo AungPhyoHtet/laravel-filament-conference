@@ -41,7 +41,9 @@ it('submits a new talk for review under the signed-in speaker', function (): voi
             'length' => TalkLength::Normal,
         ])
         ->call('create')
-        ->assertHasNoFormErrors();
+        ->assertHasNoFormErrors()
+        ->assertNotified()
+        ->assertRedirect(TalkResource::getUrl('index'));
 
     $talk = Talk::query()->sole();
 
