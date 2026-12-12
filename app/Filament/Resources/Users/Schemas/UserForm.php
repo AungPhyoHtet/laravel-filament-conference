@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Users\Schemas;
 use App\Enums\UserRole;
 use App\Filament\Concerns\BuildsFormSections;
 use App\Models\User;
+use Filament\Facades\Filament;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -45,7 +46,7 @@ class UserForm
                     ->options(UserRole::class)
                     ->default(UserRole::Admin)
                     ->helperText('Admins use /admin. Speakers use /speaker, once they are linked to a speaker profile.')
-                    ->disabled(fn (?User $record): bool => $record?->is(auth()->user()) ?? false)
+                    ->disabled(fn (?User $record): bool => $record?->is(Filament::auth()->user()) ?? false)
                     ->required(),
             ]);
     }

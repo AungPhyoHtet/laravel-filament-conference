@@ -22,6 +22,7 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\App;
 
 class ConferenceForm
 {
@@ -46,7 +47,7 @@ class ConferenceForm
             Action::make('fillWithFactoryData')
                 ->label('Fill with Factory Data')
                 ->icon(Heroicon::OutlinedStar)
-                ->visible(fn (string $operation): bool => $operation === 'create' && app()->isLocal())
+                ->visible(fn (string $operation): bool => $operation === 'create' && App::isLocal())
                 ->action(fn (Actions $schemaComponent): Schema => $schemaComponent->getRootContainer()->fill(
                     Conference::factory()
                         ->make(['venue_id' => Venue::query()->inRandomOrder()->value('id')])

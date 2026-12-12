@@ -2,6 +2,7 @@
 
 use App\Enums\ConferenceStatus;
 use App\Models\Conference;
+use Illuminate\Support\Facades\Date;
 
 use function Pest\Laravel\travelTo;
 
@@ -19,8 +20,8 @@ it('gives conferences a status that matches their dates', function (string $star
 
 it('keeps an explicitly given status', function (): void {
     $conference = Conference::factory()->create([
-        'start_date' => now()->subMonth(),
-        'end_date' => now()->subMonth()->addDay(),
+        'start_date' => Date::now()->subMonth(),
+        'end_date' => Date::now()->subMonth()->addDay(),
         'status' => ConferenceStatus::Draft,
     ]);
 

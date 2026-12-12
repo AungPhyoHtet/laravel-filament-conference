@@ -13,6 +13,7 @@ use Filament\Schemas\Schema;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Request;
 use Illuminate\Validation\Rules\Unique;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Computed;
@@ -106,7 +107,7 @@ class SignUp extends Component implements HasSchemas
      */
     public function signUp(): void
     {
-        $throttleKey = 'sign-up:'.request()->ip();
+        $throttleKey = 'sign-up:'.Request::ip();
 
         if (RateLimiter::tooManyAttempts($throttleKey, self::MAX_ATTEMPTS_PER_MINUTE)) {
             throw ValidationException::withMessages([

@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Date;
 
 /**
  * @property CarbonImmutable $start_date
@@ -51,7 +52,7 @@ class Conference extends Model
         return $query
             ->where($query->qualifyColumn('is_published'), true)
             ->whereIn($query->qualifyColumn('status'), [ConferenceStatus::Upcoming, ConferenceStatus::Ongoing])
-            ->where($query->qualifyColumn('end_date'), '>=', now())
+            ->where($query->qualifyColumn('end_date'), '>=', Date::now())
             ->orderBy($query->qualifyColumn('start_date'));
     }
 

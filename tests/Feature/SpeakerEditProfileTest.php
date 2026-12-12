@@ -4,6 +4,7 @@ use App\Enums\SpeakerQualification;
 use App\Filament\Speaker\Pages\Auth\EditProfile;
 use App\Models\User;
 use Filament\Facades\Filament;
+use Illuminate\Support\Facades\Auth;
 
 use function Pest\Livewire\livewire;
 
@@ -76,7 +77,7 @@ it('requires a bio on the speaker profile', function (): void {
 
 it('asks a speaker with no bio to finish their profile', function (): void {
     $this->actingAs(User::factory()->speaker()->create());
-    auth()->user()->speaker->update(['bio' => '<p></p>']);
+    Auth::user()->speaker->update(['bio' => '<p></p>']);
 
     livewire(EditProfile::class)
         ->assertSchemaComponentVisible('incomplete-profile');
@@ -84,7 +85,7 @@ it('asks a speaker with no bio to finish their profile', function (): void {
 
 it('does not nag a speaker who has written a bio', function (): void {
     $this->actingAs(User::factory()->speaker()->create());
-    auth()->user()->speaker->update(['bio' => '<p>First programmer.</p>']);
+    Auth::user()->speaker->update(['bio' => '<p>First programmer.</p>']);
 
     livewire(EditProfile::class)
         ->assertSchemaComponentHidden('incomplete-profile');

@@ -8,6 +8,8 @@ use App\Models\User;
 use App\Models\Venue;
 use Filament\Actions\Testing\TestAction;
 use Filament\Forms\Components\Select;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Date;
 
 use function Pest\Livewire\livewire;
 
@@ -66,8 +68,8 @@ it('attaches the selected speakers to the conference', function (): void {
         ->fillForm([
             'name' => 'Laracon',
             'description' => 'A Laravel conference.',
-            'start_date' => now()->addMonth(),
-            'end_date' => now()->addMonth()->addDay(),
+            'start_date' => Date::now()->addMonth(),
+            'end_date' => Date::now()->addMonth()->addDay(),
             'region' => Region::Europe->value,
             'speakers' => $speakers->modelKeys(),
         ])
@@ -79,7 +81,7 @@ it('attaches the selected speakers to the conference', function (): void {
 });
 
 it('fills the create form with factory data using an existing venue', function (): void {
-    app()->detectEnvironment(fn (): string => 'local');
+    App::detectEnvironment(fn (): string => 'local');
     $venue = Venue::factory()->create();
 
     livewire(CreateConference::class)

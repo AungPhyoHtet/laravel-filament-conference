@@ -16,6 +16,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Date;
 
 class AttendeesTable
 {
@@ -101,8 +102,8 @@ class AttendeesTable
             ->trueLabel('Upcoming or ongoing')
             ->falseLabel('Ended')
             ->queries(
-                true: fn (Builder $query): Builder => $query->whereHas('conference', fn (Builder $query): Builder => $query->where('end_date', '>=', now())),
-                false: fn (Builder $query): Builder => $query->whereHas('conference', fn (Builder $query): Builder => $query->where('end_date', '<', now())),
+                true: fn (Builder $query): Builder => $query->whereHas('conference', fn (Builder $query): Builder => $query->where('end_date', '>=', Date::now())),
+                false: fn (Builder $query): Builder => $query->whereHas('conference', fn (Builder $query): Builder => $query->where('end_date', '<', Date::now())),
                 blank: fn (Builder $query): Builder => $query,
             );
     }

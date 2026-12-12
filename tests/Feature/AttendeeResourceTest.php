@@ -12,6 +12,7 @@ use App\Filament\Resources\Attendees\Widgets\AttendeesStatsOverview;
 use App\Models\Attendee;
 use App\Models\Conference;
 use App\Models\User;
+use Illuminate\Support\Facades\Date;
 
 use function Livewire\invade;
 use function Pest\Laravel\travelTo;
@@ -40,11 +41,11 @@ it('lists, searches and filters attendees by conference', function (): void {
 });
 
 it('filters attendees by sign-up date', function (): void {
-    $recent = Attendee::factory()->create(['created_at' => now()->subDays(2)]);
-    $old = Attendee::factory()->create(['created_at' => now()->subDays(20)]);
+    $recent = Attendee::factory()->create(['created_at' => Date::now()->subDays(2)]);
+    $old = Attendee::factory()->create(['created_at' => Date::now()->subDays(20)]);
 
     livewire(ListAttendees::class)
-        ->filterTable('signed_up', ['from' => now()->subWeek()->toDateString()])
+        ->filterTable('signed_up', ['from' => Date::now()->subWeek()->toDateString()])
         ->assertCanSeeTableRecords([$recent])
         ->assertCanNotSeeTableRecords([$old]);
 });
@@ -71,8 +72,8 @@ it('filters attendees by their conference\'s region', function (): void {
 });
 
 it('filters attendees by whether their conference has ended', function (): void {
-    $ongoing = Attendee::factory()->for(Conference::factory()->state(['start_date' => now()->subDay(), 'end_date' => now()->addHour()]))->create();
-    $ended = Attendee::factory()->for(Conference::factory()->state(['start_date' => now()->subDays(3), 'end_date' => now()->subHour()]))->create();
+    $ongoing = Attendee::factory()->for(Conference::factory()->state(['start_date' => Date::now()->subDay(), 'end_date' => Date::now()->addHour()]))->create();
+    $ended = Attendee::factory()->for(Conference::factory()->state(['start_date' => Date::now()->subDays(3), 'end_date' => Date::now()->subHour()]))->create();
 
     livewire(ListAttendees::class)
         ->filterTable('conference_timing', true)
@@ -119,8 +120,8 @@ it('allows one attendee per email for each conference', function (): void {
 
 it('shows attendee stats with a week-over-week change', function (): void {
     $conferences = Conference::factory()->count(2)->create();
-    Attendee::factory()->count(3)->for($conferences[0])->create(['created_at' => now()->subDays(1)]);
-    Attendee::factory()->for($conferences[1])->create(['created_at' => now()->subDays(10)]);
+    Attendee::factory()->count(3)->for($conferences[0])->create(['created_at' => Date::now()->subDays(1)]);
+    Attendee::factory()->for($conferences[1])->create(['created_at' => Date::now()->subDays(10)]);
 
     livewire(AttendeesStatsOverview::class)
         ->assertSeeText('Total attendees')
@@ -145,9 +146,9 @@ it('limits the stats to the table\'s current filters and search', function (): v
 });
 
 it('charts daily sign-ups for the selected range', function (): void {
-    Attendee::factory()->count(2)->create(['created_at' => now()->subDays(1)]);
-    Attendee::factory()->create(['created_at' => now()]);
-    Attendee::factory()->create(['created_at' => now()->subDays(40)]);
+    Attendee::factory()->count(2)->create(['created_at' => Date::now()->subDays(1)]);
+    Attendee::factory()->create(['created_at' => Date::now()]);
+    Attendee::factory()->create(['created_at' => Date::now()->subDays(40)]);
 
     $chart = livewire(AttendeeSignUpsChart::class)->set('filter', '7');
     $data = invade($chart->instance())->getData();

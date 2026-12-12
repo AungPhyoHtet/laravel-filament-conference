@@ -7,6 +7,7 @@ use App\Models\User;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Facades\Filament;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
@@ -52,7 +53,7 @@ class UsersTable
                     ->label('Email verified')
                     ->nullable(),
             ])
-            ->checkIfRecordIsSelectableUsing(fn (User $record): bool => ! $record->is(auth()->user()))
+            ->checkIfRecordIsSelectableUsing(fn (User $record): bool => ! $record->is(Filament::auth()->user()))
             ->recordActions([
                 EditAction::make(),
             ])

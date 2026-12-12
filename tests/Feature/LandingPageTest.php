@@ -6,6 +6,7 @@ use App\Models\Conference;
 use App\Models\Speaker;
 use App\Models\Talk;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 
 beforeEach(function (): void {
     $this->withoutVite();
@@ -29,9 +30,9 @@ it('is public and links organizers to the admin sign in', function (): void {
 });
 
 it('shows published upcoming and ongoing conferences, soonest first', function (): void {
-    listedConference(['name' => 'Later Conf', 'start_date' => now()->addMonths(3), 'end_date' => now()->addMonths(3)->addDay()]);
-    listedConference(['name' => 'Sooner Conf', 'start_date' => now()->addMonth(), 'end_date' => now()->addMonth()->addDay()]);
-    listedConference(['name' => 'Happening Conf', 'status' => ConferenceStatus::Ongoing, 'start_date' => now()->subDay(), 'end_date' => now()->addDay()]);
+    listedConference(['name' => 'Later Conf', 'start_date' => Date::now()->addMonths(3), 'end_date' => Date::now()->addMonths(3)->addDay()]);
+    listedConference(['name' => 'Sooner Conf', 'start_date' => Date::now()->addMonth(), 'end_date' => Date::now()->addMonth()->addDay()]);
+    listedConference(['name' => 'Happening Conf', 'status' => ConferenceStatus::Ongoing, 'start_date' => Date::now()->subDay(), 'end_date' => Date::now()->addDay()]);
 
     $this->get(route('home'))
         ->assertOk()
@@ -49,7 +50,7 @@ it('hides unpublished, draft, cancelled and finished conferences', function (arr
     'unpublished' => [['is_published' => false]],
     'draft' => [['status' => ConferenceStatus::Draft]],
     'cancelled' => [['status' => ConferenceStatus::Cancelled]],
-    'already ended' => [['start_date' => now()->subWeek(), 'end_date' => now()->subDays(5)]],
+    'already ended' => [['start_date' => Date::now()->subWeek(), 'end_date' => Date::now()->subDays(5)]],
 ]);
 
 it('features speakers and approved talks from listed conferences only', function (): void {

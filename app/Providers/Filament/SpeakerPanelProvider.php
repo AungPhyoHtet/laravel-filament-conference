@@ -18,6 +18,7 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\App;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use pxlrbt\FilamentEnvironmentIndicator\EnvironmentIndicatorPlugin;
 
@@ -28,7 +29,7 @@ class SpeakerPanelProvider extends PanelProvider
         return $panel
             ->plugins([
                 EnvironmentIndicatorPlugin::make()
-                    ->color(fn () => match (app()->environment()) {
+                    ->color(fn () => match (App::environment()) {
                         'production' => null,
                         'staging' => Color::Orange,
                         default => Color::Blue,
